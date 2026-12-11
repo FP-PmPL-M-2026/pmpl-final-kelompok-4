@@ -36,8 +36,8 @@ C.H.I.P.E.R.A is designed to help users evaluate and improve their password secu
 
 | Day | Activity | Output |
 |---|---|---|
-| 1 | Project Planning, Requirements Analysis, Use Case and Activity Diagram | 01_plan.md, 02_requirements.md, 03-1_use_case, 03-2_activity |
-| 2 | Design, Implementation of R1, R2, R3, and R4 | 04_design.md, src/... |
-| 3 | System Integration, Software Testing, and Bug Fixing | 05_testing.md |  
-| 4 | Documentation Finalization and Presentation Preparation | slide.pdf |
+| 1-2 | Project Planning, Requirements Analysis, Use Case and Activity Diagram | 01_plan.md, 02_requirements.md, 03-1_use_case, 03-2_activity |
+| 2-4 | Design, Implementation of R1, R2, R3, R4 | 04_design.md, src/... |
+| 5 | System Integration, Software Testing, and Bug Fixing | 05_testing.md |  
+| 6 | Documentation Finalization and Presentation Preparation | slide.pdf |
 
