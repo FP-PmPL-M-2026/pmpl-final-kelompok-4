@@ -1,3 +1,26 @@
+"""
+C.H.I.P.E.R.A - Password Strength Checker (R1)
+
+Requirements covered:
+- Evaluate password length.
+- Evaluate password character variety.
+- Detect common password patterns.
+- Check password breaches using Pwned Passwords API.
+- Calculate password strength score.
+- Classify password strength as Weak, Medium, or Strong.
+- Display password analysis results.
+
+Dependencies:
+- hashlib (Python standard library)
+- getpass (Python standard library)
+- requests (external library)
+
+Install external dependency:
+    python -m pip install requests
+
+Python version:
+- Python 3.14 or newer for password masking with echo_char.
+"""
 
 import hashlib
 from getpass import getpass
@@ -169,25 +192,41 @@ def analyze_password(password):
     return score, strength, breach_status
 
 
+
 def main():
     """Menjalankan antarmuka fitur Password Strength Checker."""
-    print("=== C.H.I.P.E.R.A ===")
-    print("Password Strength Checker")
+    print("=" * 40)
+    print("       PASSWORD STRENGTH CHECKER")
+    print("=" * 40)
 
-    password = getpass("Enter sample password: ", echo_char="*")
+    password = getpass("\nEnter password: ", echo_char="*")
 
     if len(password) == 0:
-        print("Password cannot be empty!")
-        return
+        print("[ERROR] Password cannot be empty.")
+    else:
+        score, strength, breach_status = analyze_password(password)
 
-    score, strength, breach_status = analyze_password(password)
+        print("\nPassword length :", len(password))
+        print("Score           :", score, "/ 6")
+        print("Strength        :", strength)
+        print("Breach Status   :", breach_status)
 
-    print("Password length:", len(password))
-    print("Score:", score, "/ 6")
-    print("Strength:", strength)
-    print("Breach Status:", breach_status)
+    # Navigasi antarfitur.
+    print("\n" + "-" * 40)
+    print("[1] Password Strength Checker")
+    print("[2] Password Input Modifier")
+    print("[3] Password Recommendations")
+    print("[4] Secure Password Generator")
+    print("[0] Back to Main Menu")
+
+    while True:
+        choice = input("Select Menu: ")
+
+        if choice in ["0", "1", "2", "3", "4"]:
+            return choice
+
+        print("[ERROR] Invalid menu selection.")
 
 
-# Mencegah main() berjalan otomatis ketika modul di-import.
 if __name__ == "__main__":
     main()

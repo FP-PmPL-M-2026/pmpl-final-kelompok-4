@@ -134,6 +134,7 @@ def copy_to_clipboard(password):
         print("You can select and copy the displayed password manually.")
 
 
+
 def run_generator():
     print_header()
     length = ask_password_length()
@@ -141,7 +142,7 @@ def run_generator():
 
     if length < len(selected_types):
         print(
-            "\nInvalid configuration: password length must be at least "
+            "\n[ERROR] Invalid configuration: password length must be at least "
             f"{len(selected_types)} because you selected "
             f"{len(selected_types)} character categories."
         )
@@ -153,36 +154,59 @@ def run_generator():
     while True:
         print("\n" + "-" * 40)
         display_password(password, visible)
+
         print("\nOptions:")
         print("[1] Generate Again")
         print("[2] Show/Hide Password")
         print("[3] Copy Password")
-        print("[4] Exit")
+        print("[0] Finish")
 
         choice = input("Choose an option: ").strip()
 
         if choice == "1":
-            # Reuse the same configuration; no need to enter it again.
+            # Reuse the same configuration.
             password = generate_password(length, selected_types)
             print("\nA new password has been generated.")
+
         elif choice == "2":
             visible = not visible
+
         elif choice == "3":
             copy_to_clipboard(password)
-        elif choice == "4":
+
+        elif choice == "0":
             del password
-            print("\nThank you for using Secure Password Generator.")
             break
+
         else:
-            print("\nInvalid option. Please choose 1, 2, 3, or 4.")
+            print("[ERROR] Invalid option. Choose 0, 1, 2, or 3.")
 
 
 def main():
     try:
         run_generator()
+
     except (KeyboardInterrupt, EOFError):
         print("\n\nGenerator closed.")
+        return "0"
+
+    # Navigasi antarfitur.
+    print("\n" + "-" * 40)
+    print("[1] Password Strength Checker")
+    print("[2] Password Input Modifier")
+    print("[3] Password Recommendations")
+    print("[4] Secure Password Generator")
+    print("[0] Back to Main Menu")
+
+    while True:
+        choice = input("Select Menu: ")
+
+        if choice in ["0", "1", "2", "3", "4"]:
+            return choice
+
+        print("[ERROR] Invalid menu selection.")
 
 
 if __name__ == "__main__":
     main()
+
