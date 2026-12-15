@@ -107,6 +107,7 @@ def generate_recommendations(password, breach_status):
     return list(dict.fromkeys(recommendations))
 
 
+
 def main():
     """Run the Password Recommendations interface."""
     print("=" * 40)
@@ -115,43 +116,56 @@ def main():
 
     # Match R1's password-entry privacy: input is hidden.
     try:
-        password = getpass("Enter password: ", echo_char="*")
+        password = getpass("\nEnter password: ", echo_char="*")
     except TypeError:
-        # Compatibility with Python versions that do not support echo_char.
-        password = getpass("Enter password: ")
+        password = getpass("\nEnter password: ")
 
     if not password:
-        print("\nPassword cannot be empty!")
-        return
+        print("[ERROR] Password cannot be empty.")
+    else:
+        print("\nChecking password...")
 
-    print("\nChecking password...")
+        try:
+            # Menggunakan kembali fungsi analisis dari R1.
+            _score, _strength, breach_status = analyze_password(password)
 
-    try:
-        # R1 performs the HIBP check. R3 does not implement or call
-        # the HIBP API separately.
-        _score, _strength, breach_status = analyze_password(password)
-    except Exception:
-        # Do not display the password or exception details.
-        print("\nPassword analysis failed. Please try again.")
-        return
+        except Exception:
+            print("[ERROR] Password analysis failed. Please try again.")
 
-    recommendations = generate_recommendations(password, breach_status)
-    strengthened_password = strengthen_password(password, breach_status)
+        else:
+            recommendations = generate_recommendations(password, breach_status)
+            strengthened_password = strengthen_password(password, breach_status)
 
-    print("\nBreach Status:", breach_status)
-    print("\nRecommendations:")
+            print("\nBreach Status:", breach_status)
+            print("\nRecommendations:")
 
-    for recommendation in recommendations:
-        print("- " + recommendation)
+            for recommendation in recommendations:
+                print("- " + recommendation)
 
-    print("\nStrengthened Password:")
-    print(strengthened_password)
-    print("-" * 40)
+            print("\nStrengthened Password:")
+            print(strengthened_password)
 
-    # Avoid retaining references longer than necessary.
-    del password
-    del strengthened_password
+            del strengthened_password
+
+        del password
+
+    # Navigasi antarfitur.
+    print("\n" + "-" * 40)
+    print("[1] Password Strength Checker")
+    print("[2] Password Input Modifier")
+    print("[3] Password Recommendations")
+    print("[4] Secure Password Generator")
+    print("[0] Back to Main Menu")
+
+    while True:
+        choice = input("Select Menu: ")
+
+        if choice in ["0", "1", "2", "3", "4"]:
+            return choice
+
+        print("[ERROR] Invalid menu selection.")
 
 
 if __name__ == "__main__":
     main()
+
